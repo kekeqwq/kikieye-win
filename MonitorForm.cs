@@ -32,6 +32,8 @@ internal sealed partial class MonitorForm : Form
         base.OnHandleCreated(e);
         int pref = Native.DWMWCP_ROUND;
         Native.DwmSetWindowAttribute(Handle, Native.DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int));
+        int dark = 1;
+        Native.DwmSetWindowAttribute(Handle, Native.DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int));
         SetAccentBorder(true);
     }
 
@@ -54,7 +56,14 @@ internal sealed partial class MonitorForm : Form
         catch (Exception ex)
         {
             Console.Error.WriteLine($"kikieye: capture {ex}");
-            MessageBox.Show(ex.Message, "KikiEye", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            TaskDialog.ShowDialog(this, new TaskDialogPage
+            {
+                Caption = "KikiEye",
+                Heading = "采集失败",
+                Text = ex.Message,
+                Buttons = { TaskDialogButton.OK },
+                DefaultButton = TaskDialogButton.OK,
+            });
             Close();
             return;
         }

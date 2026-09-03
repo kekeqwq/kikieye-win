@@ -177,6 +177,7 @@ internal static class Native
     public const int WS_VISIBLE = 0x10000000;
     public const int WS_CLIPSIBLINGS = 0x04000000;
     public const int WS_CLIPCHILDREN = 0x02000000;
+    public const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
     public const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
     public const int DWMWA_BORDER_COLOR = 34;
     public const int DWMWCP_ROUND = 2;

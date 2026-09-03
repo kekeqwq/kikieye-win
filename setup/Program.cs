@@ -8,7 +8,7 @@ namespace KikiEye.Setup;
 internal static class Program
 {
     internal const string AppName = "KikiEye";
-    internal const string Version = "1.3.0";
+    internal const string Version = "1.4.0";
     internal static readonly string InstallDir =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppName);
 
@@ -18,6 +18,8 @@ internal static class Program
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+
+        Application.SetColorMode(SystemColorMode.System);
 
         bool silent = args.Any(a => a.Equals("/S", StringComparison.OrdinalIgnoreCase)
                                  || a.Equals("/install", StringComparison.OrdinalIgnoreCase));
@@ -184,23 +186,46 @@ internal sealed class SetupForm : Form
         MaximizeBox = false;
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(420, 168);
-        Font = new Font("Segoe UI", 10f);
-        BackColor = Color.White;
-        ForeColor = Color.FromArgb(20, 20, 20);
+        AutoSize = true;
+        AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Font = new Font("Microsoft YaHei UI", 12f, FontStyle.Regular, GraphicsUnit.Point);
 
         var ico = Path.Combine(AppContext.BaseDirectory, "kikieye.ico");
         if (File.Exists(ico)) Icon = new Icon(ico);
 
         var label = new Label
         {
-            AutoSize = false,
-            Bounds = new Rectangle(20, 20, 380, 56),
-            Text = "安装到当前用户：开始菜单 + 桌面快捷方式。\n不需要管理员权限。设置 → 应用 里可卸载。",
+            Text = "安装到当前用户：开始菜单 + 桌面快捷方式。不需要管理员。设置 → 应用 里可卸载。",
+            AutoSize = true,
+            MaximumSize = new Size(420, 0),
+            Margin = new Padding(0, 0, 0, 12),
+            UseMnemonic = false,
         };
-        var install = new Button { Text = "安装", Bounds = new Rectangle(20, 96, 120, 36) };
-        var uninstall = new Button { Text = "卸载", Bounds = new Rectangle(150, 96, 120, 36) };
-        var close = new Button { Text = "关闭", Bounds = new Rectangle(280, 96, 120, 36), DialogResult = DialogResult.Cancel };
+        var install = new Button
+        {
+            Text = "安装",
+            AutoSize = true,
+            MinimumSize = new Size(120, 36),
+            FlatStyle = FlatStyle.System,
+            Margin = new Padding(0, 0, 8, 0),
+        };
+        var uninstall = new Button
+        {
+            Text = "卸载",
+            AutoSize = true,
+            MinimumSize = new Size(120, 36),
+            FlatStyle = FlatStyle.System,
+            Margin = new Padding(0, 0, 8, 0),
+        };
+        var close = new Button
+        {
+            Text = "关闭",
+            AutoSize = true,
+            MinimumSize = new Size(120, 36),
+            FlatStyle = FlatStyle.System,
+            DialogResult = DialogResult.Cancel,
+        };
         AcceptButton = install;
         CancelButton = close;
 
@@ -242,6 +267,23 @@ internal sealed class SetupForm : Form
             }
         };
 
-        Controls.AddRange([label, install, uninstall, close]);
+        var row = new FlowLayoutPanel
+        {
+            FlowDirection = FlowDirection.LeftToRight,
+            AutoSize = true,
+            WrapContents = false,
+            Margin = new Padding(0, 8, 0, 0),
+        };
+        row.Controls.AddRange([install, uninstall, close]);
+        var col = new FlowLayoutPanel
+        {
+            FlowDirection = FlowDirection.TopDown,
+            AutoSize = true,
+            WrapContents = false,
+            Padding = new Padding(24, 20, 24, 20),
+        };
+        col.Controls.AddRange([label, row]);
+        Controls.Add(col);
     }
 }
+

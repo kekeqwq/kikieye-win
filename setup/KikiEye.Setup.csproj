@@ -9,7 +9,7 @@
     <ApplicationIcon>..\kikieye.ico</ApplicationIcon>
     <RootNamespace>KikiEye.Setup</RootNamespace>
     <AssemblyName>KikiEyeSetup</AssemblyName>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Product>KikiEye</Product>
     <Description>KikiEye installer</Description>
     <Copyright>Copyright (C) 2026 KikiEye contributors</Copyright>

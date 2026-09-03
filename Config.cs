@@ -10,6 +10,6 @@ internal static class Config
     public const int Height = 1440;
     public const int Fps = 120;
     public const int CornerDip = 12;
-    public const string Version = "1.3.0";
-    public const string Updated = "2026-08-31";
+    public const string Version = "1.4.0";
+    public const string Updated = "2026-09-03";
 }

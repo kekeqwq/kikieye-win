@@ -14,7 +14,7 @@ if (-not $Rid) {
     }
 }
 
-$Ver = "1.3.0"
+$Ver = "1.4.0"
 $AppOut = Join-Path $PSScriptRoot ".pack\app"
 $Dist = Join-Path $PSScriptRoot "dist"
 $Zip = Join-Path $PSScriptRoot "setup\payload.zip"
